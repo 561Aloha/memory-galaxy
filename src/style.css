@@ -1,0 +1,275 @@
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;       
+  color: #fff;
+  overflow: hidden;  
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+
+
+.backBar {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 9999;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.backBtn {
+  pointer-events: auto;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset;
+}
+
+.backBtn:hover {
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset;
+}
+
+.backLabel {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+}
+
+.hud {
+  position: absolute;
+  left: 16px;
+  top: 40px;
+  z-index: 5000;
+  pointer-events: none;  /* HUD container doesn't block clicks */
+}
+
+.controlsCard {
+  pointer-events: auto;
+  width: 340px;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  background: rgba(20, 24, 32, 0.82);
+  box-shadow:
+    0 10px 35px rgba(0,0,0,0.35),
+    0 0 0 1px rgba(255,255,255,0.12) inset;
+  backdrop-filter: blur(10px);
+}
+
+.controlsCard .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.controlsCard .label {
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+}
+
+.controlsCard .value {
+  color: rgba(255,255,255,0.95);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* sliders */
+.controlsCard input[type="range"] {
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* keypad */
+.keypad {
+  margin-top: 12px;
+  display: grid;
+  justify-content: center;
+  gap: 10px;
+}
+
+.keyRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.key {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 0;
+  cursor: pointer;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset;
+}
+
+.key:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.key.ghost {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+}
+
+.sideBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 6000;
+}
+
+.sideAppPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 360px;
+  transform: translateX(100%);
+  transition: transform 200ms ease;
+  z-index: 7000;
+  background: rgba(20,24,32,0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.35);
+}
+
+.sideAppPanel.open {
+  transform: translateX(0);
+}
+
+.sideBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+/* Main Panel */
+.sideAppPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 420px;
+  max-width: 90vw;
+  z-index: 60;
+
+  /* Frosted glass effect */
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    -20px 0 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  transform: translateX(100%);
+  transition: transform 260ms ease;
+  display: flex;
+  flex-direction: column;
+
+  /* helps it feel more “app-like” */
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+
+.sideAppPanel.open {
+  transform: translateX(0);
+}
+
+/* Header */
+.sideHeader {
+  padding: 20px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sideTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.sideSubtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4px;
+}
+
+/* Close button */
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  color: white;
+}
+
+/* Body */
+.sideBody {
+  padding: 22px;
+  overflow-y: auto;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.infoList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.infoList li {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Optional: style your section headers */
+.sideBody h3 {
+  margin: 18px 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sideBody p {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.5;
+}

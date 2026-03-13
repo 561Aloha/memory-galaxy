@@ -1,0 +1,517 @@
+
+.clusterScreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+
+:root{
+  --clusterSearchH: 64px;        /* <-- thinner: try 56, 60, 64 */
+  --clusterSearchRadius: 999px;
+}
+
+
+.clusterSearchWrap{
+  height: var(--clusterSearchH);
+  border-radius: var(--clusterSearchRadius);
+  padding: 10px 12px 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 18px 55px rgba(0,0,0,0.40),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* Left icon */
+.clusterSearchIcon{
+  width: calc(var(--clusterSearchH) - 20px);
+  height: calc(var(--clusterSearchH) - 20px);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.85);
+  flex: 0 0 auto;
+  user-select: none;
+}
+
+/* Input field */
+.clusterSearchInput{
+  flex: 1;
+  height: calc(var(--clusterSearchH) - 22px);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: rgba(255,255,255,0.92);
+  font-size: 16px;
+}
+
+.clusterSearchInput::placeholder{
+  color: rgba(255,255,255,0.55);
+}
+
+/* Right actions */
+.clusterSearchActions{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.clusterActionBtn{
+  height: calc(var(--clusterSearchH) - 22px);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.80);
+  cursor: pointer;
+}
+
+.clusterActionBtn:hover{
+  background: rgba(255,255,255,0.10);
+}
+
+/* Send / clear button */
+.clusterSendBtn{
+  width: calc(var(--clusterSearchH) - 20px);
+  height: calc(var(--clusterSearchH) - 20px);
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(120,160,255,0.65);
+  color: rgba(255,255,255,0.95);
+  cursor: pointer;
+}
+
+.clusterSendBtn:hover{
+  filter: brightness(1.05);
+}
+
+/* =========================
+   Toolbar / Badges
+   ========================= */
+.clusterToolbar {
+  position: absolute;
+  right: 12px;
+  top: 84px;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+}
+
+.clusterHelp {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  z-index: 20;
+}
+
+.clusterZoomBadge {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+}
+
+.clusterToolBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.clusterToolBtn:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* =========================
+   Field + Bubbles
+   ========================= */
+.clusterField {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.clusterBubble {
+  position: absolute;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px;
+  cursor: pointer;
+
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.clusterBubble:hover {
+  transform: scale(1.02);
+  filter: brightness(1.06);
+}
+
+.clusterBubble:active {
+  transform: scale(0.99);
+}
+
+.clusterLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  padding: 0 10px;
+}
+
+.clusterCount {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.clusterScreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+}
+
+
+
+.clusterTop {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 20;
+  width: min(360px, calc(100vw - 24px));
+}
+
+/* Search input */
+.clusterSearch {
+  width: 100%;
+  padding: 10px 38px 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  outline: none;
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.clusterSearch:focus {
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* Clear X */
+.clusterClear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+}
+
+.clusterClear:hover {
+  color: rgba(255,255,255,1);
+}
+
+/* Right floating toolbar */
+.clusterToolbar {
+  position: absolute;
+  right: 12px;
+  top: 84px;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+}
+
+/* Bottom-right zoom badge */
+.clusterZoomBadge {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+}
+/* Shared tool button */
+.clusterToolBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.clusterToolBtn:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* The field where bubbles live (FULL SCREEN) */
+.clusterField {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.clusterCount {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+
+/* Bubble button */
+.clusterBubble {
+  position: absolute;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+/* Bottom-left help button */
+.clusterHelp {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  z-index: 20;
+}
+
+.clusterBubble:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+.clusterBubble:active {
+  transform: scale(0.99);
+}
+
+.clusterLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.9);
+  padding: 0 10px;
+}
+
+
+.clusterTop{
+  position:absolute;
+  top: 50px;               /* tweak to match your design */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(1353px, calc(100vw - 48px));
+}
+
+.clusterStarCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  pointer-events:none;
+  opacity: 0.9;
+}
+
+.clusterViewport{
+  position:absolute;
+  inset:0;
+  overflow:hidden;       /* we pan instead of scrollbars */
+  z-index: 1;
+}
+
+/* large world that moves */
+.clusterWorld{
+  position:absolute;
+  left:0;
+  top:0;
+  will-change: transform;
+}
+
+.clusterBubbleBtn{
+  position:absolute;
+  border-radius: 999px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  cursor:pointer;
+  padding: 14px;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.clusterBubbleBtn:hover{
+  transform: scale(1.02);
+  filter: brightness(1.06);
+}
+
+.clusterEmpty{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color: rgba(255,255,255,0.6);
+  pointer-events:none;
+}
+.glowing-box-button{
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.9);
+}
+
+.glowing-box-button span{
+  display:block;
+  padding: 0 10px;
+}
+
+.clusterViewport{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index: 1;
+}
+
+.clusterWorld{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%, -50%);
+}
+
+.clusterStarCanvas{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 0;
+}
+
+.clusterViewport{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index: 1;
+  cursor: grab;
+}
+
+.clusterViewport.dragging{
+  cursor: grabbing;
+}
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvasFull {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.canvasFull canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.planetOverlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.planetBackBtn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.planetTitle {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.planetMissing {
+  color: white;
+  font-size: 14px;
+}
