@@ -1,4 +1,7 @@
 
+@import "tailwindcss";
+@import "./cluster.css";
+
 * { box-sizing: border-box; }
 
 html, body, #root {

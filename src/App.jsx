@@ -9,6 +9,7 @@ import StarSphere from "./components/StarSphere";
 import CameraRig from "./components/CameraRig";
 import HUD from "./components/HUD";
 import SidePanel from "./components/SidePanel";
+import { loadGalaxyPoints } from "./lib/memory-source.js";
 
 import { SUBJECTS } from "./content/subjects";
 
@@ -101,6 +102,7 @@ function makeStarsFromData(points, radius = 1.03) {
   };
 
   const topicKey = (p) =>
+    (Array.isArray(p.subjectIds) && p.subjectIds[0]) ||
     TOPIC_ALIAS[(p.tag || "").toLowerCase()] || (p.tag || "").toLowerCase();
 
   return points.map((p) => {
@@ -116,27 +118,43 @@ function makeStarsFromData(points, radius = 1.03) {
     dir = blendDirs(dir, hashToUnitVector(p.id + ":jitterB"), 0.12);
 
     const visits = Number(visitsMap[p.id] || 0);
+    const savedAt = p.timestamp
+      ? new Date(p.timestamp).toLocaleString()
+      : null;
+    const excerpt = p.summary || p.content || "";
 
     return {
       id: p.id,
       name: p.title,
       tag: p.tag,
+      subjectIds: p.subjectIds || [],
       source: p.source,
       url: p.url,
+      role: p.role || "",
+      timestamp: p.timestamp || "",
+      summary: p.summary || "",
+      content: p.content || "",
       visits,
       basePosition: [dir[0] * radius, dir[1] * radius, dir[2] * radius],
       info: [
         `Tag: ${p.tag}`,
         `Source: ${p.source}`,
+        p.role ? `Role: ${p.role}` : null,
+        savedAt ? `Saved: ${savedAt}` : null,
         `Visits: ${visits}`,
+        excerpt ? `Excerpt: ${excerpt}` : null,
         p.url ? `Link: ${p.url}` : "Link: (none)",
-      ],
+      ].filter(Boolean),
     };
   });
 }
 
 function PlanetScreen({ points }) {
   const { subjectId } = useParams();
+  return <PlanetScreenScene key={subjectId} points={points} subjectId={subjectId} />;
+}
+
+function PlanetScreenScene({ points, subjectId }) {
   const nav = useNavigate();
 
   const subject = useMemo(
@@ -149,23 +167,30 @@ function PlanetScreen({ points }) {
     const allowed = new Set(
       (subject.tags || []).map((t) => String(t).toLowerCase())
     );
-    return points.filter((p) =>
-      allowed.has(String(p.tag || "").toLowerCase())
-    );
+    return points.filter((p) => {
+      if (Array.isArray(p.subjectIds) && p.subjectIds.length > 0) {
+        return p.subjectIds.includes(subject.id);
+      }
+
+      return allowed.has(String(p.tag || "").toLowerCase());
+    });
   }, [points, subject]);
 
   const [mode, setMode] = useState("outside");
   const [speed, setSpeed] = useState(0.25);
   const [spacing, setSpacing] = useState(1.0);
-  const [selectedStar, setSelectedStar] = useState(null);
+  const [selectedStarId, setSelectedStarId] = useState(null);
+  const [visitVersion, setVisitVersion] = useState(0);
 
-  const [stars, setStars] = useState(() => makeStarsFromData(subjectPoints));
+  const stars = useMemo(() => {
+    void visitVersion;
+    return makeStarsFromData(subjectPoints);
+  }, [subjectPoints, visitVersion]);
 
-  useEffect(() => {
-    setStars(makeStarsFromData(subjectPoints));
-    setSelectedStar(null);
-    setMode("outside");
-  }, [subjectId, subjectPoints]);
+  const selectedStar = useMemo(
+    () => stars.find((star) => star.id === selectedStarId) || null,
+    [selectedStarId, stars]
+  );
 
   const isPanelOpen = !!selectedStar;
 
@@ -174,22 +199,8 @@ function PlanetScreen({ points }) {
     const nextVisits = (Number(visitsMap[star.id]) || 0) + 1;
     visitsMap[star.id] = nextVisits;
     saveVisits(visitsMap);
-
-    setStars((prev) =>
-      prev.map((s) =>
-        s.id === star.id
-          ? {
-              ...s,
-              visits: nextVisits,
-              info: s.info.map((line) =>
-                line.startsWith("Visits:") ? `Visits: ${nextVisits}` : line
-              ),
-            }
-          : s
-      )
-    );
-
-    setSelectedStar({ ...star, visits: nextVisits });
+    setVisitVersion((value) => value + 1);
+    setSelectedStarId(star.id);
   };
 
   if (!subject) {
@@ -247,7 +258,7 @@ function PlanetScreen({ points }) {
           mode={mode}
           spacing={spacing}
           setMode={setMode}
-          onSelectNone={() => setSelectedStar(null)}
+          onSelectNone={() => setSelectedStarId(null)}
         />
 
         <StarSphere
@@ -268,7 +279,7 @@ function PlanetScreen({ points }) {
           setSpacing={setSpacing}
           onEnter={() => setMode("inside")}
           onExit={() => {
-            setSelectedStar(null);
+            setSelectedStarId(null);
             setMode("outside");
           }}
         />
@@ -277,7 +288,7 @@ function PlanetScreen({ points }) {
       <SidePanel
         mode={mode}
         selectedStar={selectedStar}
-        onClose={() => setSelectedStar(null)}
+        onClose={() => setSelectedStarId(null)}
       />
     </div>
   );
@@ -288,7 +299,36 @@ function PlanetScreen({ points }) {
    ========================================================= */
 
 export default function App() {
-  const points = useMemo(() => generateMockPoints(160), []);
+  const fallbackPoints = useMemo(() => generateMockPoints(160), []);
+  const [points, setPoints] = useState(fallbackPoints);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const loadPoints = async () => {
+      try {
+        const result = await loadGalaxyPoints();
+        if (!isActive) return;
+        setPoints(result.points);
+      } catch (error) {
+        console.warn("[memory-galaxy] Falling back to mock memories:", error.message);
+        if (!isActive) return;
+        setPoints(fallbackPoints);
+      }
+    };
+
+    const refreshOnFocus = () => {
+      loadPoints();
+    };
+
+    loadPoints();
+    window.addEventListener("focus", refreshOnFocus);
+
+    return () => {
+      isActive = false;
+      window.removeEventListener("focus", refreshOnFocus);
+    };
+  }, [fallbackPoints]);
 
   return (
     <div className="screen">

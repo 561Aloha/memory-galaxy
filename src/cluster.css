@@ -1,455 +1,59 @@
-
-.clusterScreen {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  background: #000;
-  overflow: hidden;
+@theme {
+  --color-cluster-paper: #fff6e2;
+  --color-cluster-ink: #ece8ff;
+  --font-cluster-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-cluster-ui: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+  --shadow-cluster-panel: 0 24px 70px rgba(5, 4, 18, 0.56);
 }
 
-
-:root{
-  --clusterSearchH: 64px;        /* <-- thinner: try 56, 60, 64 */
-  --clusterSearchRadius: 999px;
+:root {
+  --cluster-font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --cluster-font-ui: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+  --cluster-paper: #fff6e2;
+  --cluster-ink: #ece8ff;
+  --cluster-muted: rgba(236, 232, 255, 0.72);
+  --cluster-panel: rgba(15, 17, 42, 0.64);
+  --cluster-border: rgba(255, 236, 190, 0.1);
+  --cluster-shadow: var(--shadow-cluster-panel);
 }
 
-
-.clusterSearchWrap{
-  height: var(--clusterSearchH);
-  border-radius: var(--clusterSearchRadius);
-  padding: 10px 12px 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.14);
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  box-shadow:
-    0 18px 55px rgba(0,0,0,0.40),
-    inset 0 1px 0 rgba(255,255,255,0.10);
-
-  position: relative;
-  overflow: hidden;
+@utility cluster-glass-panel {
+  border: 1px solid rgba(255, 236, 190, 0.1);
+  background: rgba(15, 17, 42, 0.64);
+  box-shadow: var(--shadow-cluster-panel);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
-
-/* Left icon */
-.clusterSearchIcon{
-  width: calc(var(--clusterSearchH) - 20px);
-  height: calc(var(--clusterSearchH) - 20px);
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.10);
-  color: rgba(255,255,255,0.85);
-  flex: 0 0 auto;
-  user-select: none;
+@utility cluster-pill {
+  border: 1px solid rgba(255, 236, 190, 0.1);
+  background: rgba(15, 17, 42, 0.64);
+  box-shadow: var(--shadow-cluster-panel);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-radius: 9999px;
+  padding: 0.625rem 0.875rem;
+  color: rgba(255, 248, 226, 0.88);
+  font-size: 0.84rem;
+  white-space: nowrap;
 }
 
-/* Input field */
-.clusterSearchInput{
-  flex: 1;
-  height: calc(var(--clusterSearchH) - 22px);
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: rgba(255,255,255,0.92);
-  font-size: 16px;
+@utility cluster-segmented-panel {
+  border: 1px solid rgba(255, 236, 190, 0.1);
+  background: rgba(15, 17, 42, 0.72);
+  box-shadow: var(--shadow-cluster-panel);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
-.clusterSearchInput::placeholder{
-  color: rgba(255,255,255,0.55);
+@utility cluster-label-plaque {
+  border: 1px solid rgba(255, 241, 198, 0.12);
+  background: rgba(17, 19, 52, 0.7);
+  box-shadow: 0 10px 24px rgba(5, 4, 18, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-/* Right actions */
-.clusterSearchActions{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 0 0 auto;
-}
-
-.clusterActionBtn{
-  height: calc(var(--clusterSearchH) - 22px);
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(255,255,255,0.06);
-  color: rgba(255,255,255,0.80);
-  cursor: pointer;
-}
-
-.clusterActionBtn:hover{
-  background: rgba(255,255,255,0.10);
-}
-
-/* Send / clear button */
-.clusterSendBtn{
-  width: calc(var(--clusterSearchH) - 20px);
-  height: calc(var(--clusterSearchH) - 20px);
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.10);
-  background: rgba(120,160,255,0.65);
-  color: rgba(255,255,255,0.95);
-  cursor: pointer;
-}
-
-.clusterSendBtn:hover{
-  filter: brightness(1.05);
-}
-
-/* =========================
-   Toolbar / Badges
-   ========================= */
-.clusterToolbar {
-  position: absolute;
-  right: 12px;
-  top: 84px;
-  z-index: 20;
-  display: grid;
-  gap: 10px;
-}
-
-.clusterHelp {
-  position: absolute;
-  left: 12px;
-  bottom: 14px;
-  z-index: 20;
-}
-
-.clusterZoomBadge {
-  position: absolute;
-  right: 12px;
-  bottom: 14px;
-  z-index: 20;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.8);
-  font-size: 13px;
-  backdrop-filter: blur(10px);
-}
-
-.clusterToolBtn {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.85);
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.clusterToolBtn:hover {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.18);
-}
-
-/* =========================
-   Field + Bubbles
-   ========================= */
-.clusterField {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.clusterBubble {
-  position: absolute;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 14px;
-  cursor: pointer;
-
-  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
-}
-
-.clusterBubble:hover {
-  transform: scale(1.02);
-  filter: brightness(1.06);
-}
-
-.clusterBubble:active {
-  transform: scale(0.99);
-}
-
-.clusterLabel {
-  font-size: 16px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.9);
-  padding: 0 10px;
-}
-
-.clusterCount {
-  margin-top: 6px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.6);
-}
-
-.clusterScreen {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  background: #000;
-  overflow: hidden;
-}
-
-
-
-.clusterTop {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  z-index: 20;
-  width: min(360px, calc(100vw - 24px));
-}
-
-/* Search input */
-.clusterSearch {
-  width: 100%;
-  padding: 10px 38px 10px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255,255,255,0.12);
-  outline: none;
-  color: rgba(255,255,255,0.9);
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
-
-.clusterSearch:focus {
-  border-color: rgba(255,255,255,0.25);
-}
-
-/* Clear X */
-.clusterClear {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  cursor: pointer;
-  border-radius: 10px;
-  padding: 6px 8px;
-  background: transparent;
-  color: rgba(255,255,255,0.7);
-}
-
-.clusterClear:hover {
-  color: rgba(255,255,255,1);
-}
-
-/* Right floating toolbar */
-.clusterToolbar {
-  position: absolute;
-  right: 12px;
-  top: 84px;
-  z-index: 20;
-  display: grid;
-  gap: 10px;
-}
-
-/* Bottom-right zoom badge */
-.clusterZoomBadge {
-  position: absolute;
-  right: 12px;
-  bottom: 14px;
-  z-index: 20;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.8);
-  font-size: 13px;
-  backdrop-filter: blur(10px);
-}
-/* Shared tool button */
-.clusterToolBtn {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.85);
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.clusterToolBtn:hover {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.18);
-}
-
-/* The field where bubbles live (FULL SCREEN) */
-.clusterField {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-.clusterCount {
-  margin-top: 6px;
-  font-size: 12px;
-  color: rgba(255,255,255,0.6);
-}
-
-
-/* Bubble button */
-.clusterBubble {
-  position: absolute;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 14px;
-  cursor: pointer;
-  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
-}
-/* Bottom-left help button */
-.clusterHelp {
-  position: absolute;
-  left: 12px;
-  bottom: 14px;
-  z-index: 20;
-}
-
-.clusterBubble:hover {
-  transform: scale(1.02);
-  filter: brightness(1.05);
-}
-
-.clusterBubble:active {
-  transform: scale(0.99);
-}
-
-.clusterLabel {
-  font-size: 16px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.9);
-  padding: 0 10px;
-}
-
-
-.clusterTop{
-  position:absolute;
-  top: 50px;               /* tweak to match your design */
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  width: min(1353px, calc(100vw - 48px));
-}
-
-.clusterStarCanvas{
-  position:absolute;
-  inset:0;
-  width:100%;
-  pointer-events:none;
-  opacity: 0.9;
-}
-
-.clusterViewport{
-  position:absolute;
-  inset:0;
-  overflow:hidden;       /* we pan instead of scrollbars */
-  z-index: 1;
-}
-
-/* large world that moves */
-.clusterWorld{
-  position:absolute;
-  left:0;
-  top:0;
-  will-change: transform;
-}
-
-.clusterBubbleBtn{
-  position:absolute;
-  border-radius: 999px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  cursor:pointer;
-  padding: 14px;
-  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
-}
-
-.clusterBubbleBtn:hover{
-  transform: scale(1.02);
-  filter: brightness(1.06);
-}
-
-.clusterEmpty{
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-items:center;
-  color: rgba(255,255,255,0.6);
-  pointer-events:none;
-}
-.glowing-box-button{
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.06);
-  color: rgba(255,255,255,0.9);
-}
-
-.glowing-box-button span{
-  display:block;
-  padding: 0 10px;
-}
-
-.clusterViewport{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  z-index: 1;
-}
-
-.clusterWorld{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform: translate(-50%, -50%);
-}
-
-.clusterStarCanvas{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  pointer-events: none;
-  opacity: 0.85;
-  z-index: 0;
-}
-
-.clusterViewport{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  z-index: 1;
-  cursor: grab;
-}
-
-.clusterViewport.dragging{
-  cursor: grabbing;
-}
 html,
 body,
 #root {
@@ -457,6 +61,1412 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 12%, rgba(196, 96, 255, 0.12), transparent 24%),
+    linear-gradient(180deg, #12061f 0%, #090311 44%, #030108 100%);
+  color: var(--cluster-ink);
+  font-family: var(--cluster-font-ui);
+}
+
+.clusterScreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 56% 12%, rgba(255, 177, 248, 0.16), transparent 16%),
+    radial-gradient(circle at 47% 18%, rgba(172, 114, 255, 0.2), transparent 24%),
+    radial-gradient(circle at 71% 11%, rgba(105, 170, 255, 0.16), transparent 18%),
+    radial-gradient(circle at 18% 34%, rgba(252, 77, 134, 0.12), transparent 22%),
+    radial-gradient(circle at 85% 42%, rgba(111, 61, 227, 0.14), transparent 26%),
+    linear-gradient(180deg, #180822 0%, #090311 42%, #020106 100%);
+}
+
+.clusterScreen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, transparent 30%, rgba(4, 2, 11, 0.62) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 16%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.clusterBackdrop {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.clusterBackdrop::before,
+.clusterBackdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clusterBackdrop::before {
+  background:
+    radial-gradient(circle at 16% 20%, rgba(255, 120, 194, 0.18) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 22% 35%, rgba(130, 214, 255, 0.18) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 41% 17%, rgba(255, 245, 255, 0.2) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 58% 12%, rgba(255, 181, 246, 0.24) 0 2.2px, transparent 2.9px),
+    radial-gradient(circle at 72% 25%, rgba(102, 193, 255, 0.18) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 83% 18%, rgba(255, 255, 255, 0.18) 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 68% 44%, rgba(255, 139, 229, 0.16) 0 1.8px, transparent 2.3px),
+    radial-gradient(circle at 28% 64%, rgba(142, 188, 255, 0.14) 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 88% 62%, rgba(255, 216, 182, 0.14) 0 1.6px, transparent 2.3px);
+  opacity: 0.72;
+  filter: blur(0.2px);
+}
+
+.clusterBackdrop::after {
+  background:
+    radial-gradient(circle at 52% 15%, rgba(255, 255, 255, 0.08), transparent 14%),
+    radial-gradient(circle at 60% 14%, rgba(255, 143, 235, 0.08), transparent 18%),
+    radial-gradient(circle at 19% 40%, rgba(255, 92, 156, 0.05), transparent 16%),
+    radial-gradient(circle at 80% 30%, rgba(104, 181, 255, 0.05), transparent 18%);
+  mix-blend-mode: screen;
+}
+
+.clusterSkyRibbon {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.62;
+}
+
+.clusterSkyRibbonA {
+  width: 66vw;
+  height: 16vw;
+  left: 6vw;
+  top: 2vh;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(128, 91, 255, 0.12) 18%, rgba(255, 123, 230, 0.28) 42%, rgba(255, 236, 251, 0.18) 58%, rgba(141, 192, 255, 0.18) 74%, rgba(255, 255, 255, 0));
+  transform: rotate(-10deg);
+}
+
+.clusterSkyRibbonB {
+  width: 58vw;
+  height: 14vw;
+  right: -2vw;
+  top: 10vh;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(79, 132, 255, 0.08) 12%, rgba(162, 111, 255, 0.18) 34%, rgba(252, 124, 224, 0.22) 52%, rgba(169, 238, 255, 0.16) 70%, rgba(255, 255, 255, 0));
+  transform: rotate(14deg);
+}
+
+.clusterNebula {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(42px);
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+
+.clusterNebulaA {
+  width: 42vw;
+  height: 24vw;
+  left: -4vw;
+  top: 20vh;
+  background:
+    radial-gradient(circle, rgba(255, 72, 142, 0.24), rgba(122, 32, 123, 0.16) 44%, transparent 76%);
+  transform: rotate(-18deg);
+}
+
+.clusterNebulaB {
+  width: 48vw;
+  height: 26vw;
+  right: -4vw;
+  top: 2vh;
+  background:
+    radial-gradient(circle, rgba(92, 156, 255, 0.22), rgba(53, 48, 165, 0.16) 42%, transparent 76%);
+  transform: rotate(16deg);
+}
+
+.clusterNebulaC {
+  width: 72vw;
+  height: 26vw;
+  left: 14vw;
+  top: 0;
+  background:
+    radial-gradient(circle, rgba(192, 115, 255, 0.16), rgba(255, 180, 238, 0.12) 36%, transparent 74%);
+}
+
+.clusterNebulaD {
+  width: 32vw;
+  height: 18vw;
+  left: 24vw;
+  top: 12vh;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.18), rgba(255, 206, 247, 0.12) 24%, transparent 68%);
+  filter: blur(28px);
+  opacity: 0.5;
+}
+
+.clusterNebulaE {
+  width: 34vw;
+  height: 20vw;
+  right: 18vw;
+  top: 18vh;
+  background:
+    radial-gradient(circle, rgba(112, 213, 255, 0.16), rgba(72, 111, 243, 0.1) 28%, transparent 72%);
+  opacity: 0.38;
+}
+
+.clusterCloudBank {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -6%;
+  border-radius: 50% 50% 0 0;
+}
+
+.clusterCloudBankA {
+  height: 22vh;
+  background:
+    radial-gradient(circle at 8% 88%, rgba(33, 13, 47, 0.72) 0 12%, transparent 13%),
+    radial-gradient(circle at 20% 76%, rgba(24, 12, 45, 0.74) 0 13%, transparent 14%),
+    radial-gradient(circle at 36% 84%, rgba(26, 10, 40, 0.74) 0 15%, transparent 16%),
+    radial-gradient(circle at 52% 74%, rgba(20, 8, 34, 0.74) 0 14%, transparent 15%),
+    radial-gradient(circle at 68% 82%, rgba(18, 8, 34, 0.74) 0 14%, transparent 15%),
+    radial-gradient(circle at 84% 76%, rgba(24, 10, 44, 0.74) 0 13%, transparent 14%),
+    linear-gradient(180deg, rgba(21, 10, 34, 0) 0%, rgba(12, 4, 19, 0.82) 64%, rgba(3, 1, 6, 0.98) 100%);
+  filter: blur(10px);
+}
+
+.clusterCloudBankB {
+  height: 20vh;
+  bottom: 12vh;
+  background:
+    radial-gradient(circle at 16% 82%, rgba(255, 79, 167, 0.12) 0 10%, transparent 11%),
+    radial-gradient(circle at 44% 70%, rgba(139, 94, 255, 0.1) 0 10%, transparent 11%),
+    radial-gradient(circle at 76% 76%, rgba(79, 170, 255, 0.1) 0 10%, transparent 11%);
+  filter: blur(20px);
+  opacity: 0.44;
+}
+
+.clusterStarCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0.96;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.clusterMeteorField {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.clusterMeteor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--meteor-length);
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 249, 237, 0.38))
+    drop-shadow(0 0 18px rgba(var(--meteor-rgb), 0.28));
+  animation: clusterMeteorFly var(--meteor-duration) ease-in infinite;
+  animation-delay: var(--meteor-delay);
+}
+
+.clusterMeteor::before,
+.clusterMeteor::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.clusterMeteor::before {
+  inset: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0),
+      rgba(var(--meteor-rgb), 0.08) 18%,
+      rgba(var(--meteor-rgb), 0.22) 48%,
+      rgba(255, 248, 232, 0.95) 100%
+    );
+}
+
+.clusterMeteor::after {
+  right: -5px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 252, 244, 0.98) 0%,
+      rgba(255, 248, 234, 0.92) 40%,
+      rgba(var(--meteor-rgb), 0.46) 76%,
+      rgba(var(--meteor-rgb), 0) 100%
+    );
+  box-shadow:
+    0 0 10px rgba(255, 249, 237, 0.42),
+    0 0 26px rgba(var(--meteor-rgb), 0.3);
+  transform: translate(50%, -50%);
+}
+
+.clusterHud {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 3;
+  width: min(1220px, calc(100vw - 28px));
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  pointer-events: auto;
+}
+
+.clusterBrand,
+.clusterSearchShell,
+.clusterStatPill,
+.clusterLegendPill,
+.clusterEmptyCard {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04)),
+    var(--cluster-panel);
+  border: 1px solid var(--cluster-border);
+  box-shadow: var(--cluster-shadow);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.clusterBrand {
+  max-width: 440px;
+  padding: 18px 20px 20px;
+  border-radius: 28px;
+}
+
+.clusterEyebrow,
+.clusterSearchLabel,
+.clusterNodeMeta,
+.clusterEmptyEyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.clusterEyebrow,
+.clusterEmptyEyebrow {
+  color: rgba(246, 240, 229, 0.78);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.clusterTitle {
+  margin: 10px 0 0;
+  color: var(--cluster-paper);
+  font-family: var(--cluster-font-display);
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.clusterControls {
+  width: min(720px, 100%);
+  min-width: min(520px, 52vw);
+  display: grid;
+  gap: 12px;
+}
+
+.clusterSearchShell {
+  padding: 12px 14px 14px;
+  border-radius: 26px;
+}
+
+.clusterSearchLabel {
+  display: block;
+  color: rgba(246, 240, 229, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.clusterSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  min-height: 50px;
+}
+
+.clusterSearchIcon {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 244, 207, 0.18);
+  background: rgba(255, 250, 226, 0.08);
+  color: rgba(255, 248, 226, 0.92);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.clusterSearchInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: rgba(255, 251, 244, 0.98);
+  font-family: var(--cluster-font-ui);
+  font-size: 0.98rem;
+}
+
+.clusterSearchInput::placeholder {
+  color: rgba(246, 240, 229, 0.42);
+}
+
+.clusterSearchClear {
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 245, 214, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 248, 226, 0.06);
+  color: rgba(255, 248, 226, 0.82);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.clusterSearchClear:hover {
+  background: rgba(255, 248, 226, 0.1);
+  border-color: rgba(255, 248, 226, 0.2);
+  color: rgba(255, 251, 244, 0.96);
+}
+
+.clusterSearchHint {
+  color: rgba(246, 240, 229, 0.56);
+  font-size: 0.82rem;
+}
+
+.clusterStatsStrip {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.clusterStatPill,
+.clusterLegendPill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: rgba(255, 248, 226, 0.88);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.clusterViewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  z-index: 1;
+}
+
+.clusterViewport.dragging {
+  cursor: grabbing;
+}
+
+.clusterLegend {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.clusterWorld {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+}
+
+.clusterGalaxyDisc {
+  position: absolute;
+  width: min(1120px, 82vw);
+  height: min(720px, 54vw);
+  transform: translate(-50%, -50%) rotate(-10deg);
+  pointer-events: none;
+}
+
+.clusterGalaxySigil,
+.clusterGalaxyGlow,
+.clusterGalaxySpiral,
+.clusterGalaxyDustRing,
+.clusterSparkle,
+.clusterGalaxyCore {
+  position: absolute;
+}
+
+.clusterGalaxySigil {
+  left: 18%;
+  top: 14%;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 237, 169, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 42px rgba(255, 231, 152, 0.08);
+  opacity: 0.46;
+}
+
+.clusterGalaxySigil::before,
+.clusterGalaxySigil::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 249, 229, 0.16);
+}
+
+.clusterGalaxySigil::after {
+  inset: -2%;
+  border-color: rgba(173, 228, 255, 0.18);
+  transform: rotate(34deg);
+}
+
+.clusterGalaxyGlow {
+  inset: 8% 12%;
+  border-radius: 50%;
+  filter: blur(24px);
+  mix-blend-mode: screen;
+}
+
+.clusterGalaxyGlowA {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 214, 125, 0.16) 0%,
+      rgba(255, 214, 125, 0.08) 28%,
+      transparent 68%
+    );
+  transform: scale(1.08, 0.56);
+}
+
+.clusterGalaxyGlowB {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(160, 228, 255, 0.14) 0%,
+      rgba(160, 228, 255, 0.06) 32%,
+      transparent 70%
+    );
+  transform: scale(0.94, 0.62) rotate(12deg);
+}
+
+.clusterGalaxySpiral {
+  inset: 6%;
+  border-radius: 50%;
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  opacity: 0.52;
+}
+
+.clusterGalaxySpiralA {
+  background:
+    conic-gradient(
+      from 18deg,
+      transparent 0deg 24deg,
+      rgba(255, 228, 156, 0.18) 24deg 60deg,
+      transparent 60deg 124deg,
+      rgba(165, 228, 255, 0.16) 124deg 164deg,
+      transparent 164deg 230deg,
+      rgba(190, 171, 255, 0.18) 230deg 268deg,
+      transparent 268deg 334deg,
+      rgba(255, 228, 156, 0.12) 334deg 360deg
+    );
+  transform: scale(1.08, 0.62);
+}
+
+.clusterGalaxySpiralB {
+  background:
+    conic-gradient(
+      from 104deg,
+      transparent 0deg 28deg,
+      rgba(170, 235, 255, 0.1) 28deg 66deg,
+      transparent 66deg 138deg,
+      rgba(255, 224, 148, 0.14) 138deg 180deg,
+      transparent 180deg 252deg,
+      rgba(183, 169, 255, 0.12) 252deg 296deg,
+      transparent 296deg 360deg
+    );
+  transform: scale(0.92, 0.54) rotate(8deg);
+}
+
+.clusterGalaxyDustRing {
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.clusterGalaxyDustRingA {
+  transform: scale(1.12, 0.58) rotate(8deg);
+  box-shadow:
+    0 0 80px rgba(255, 226, 152, 0.04),
+    inset 0 0 32px rgba(255, 255, 255, 0.02);
+}
+
+.clusterGalaxyDustRingB {
+  transform: scale(0.78, 0.42) rotate(-10deg);
+  opacity: 0.6;
+}
+
+.clusterSparkle {
+  width: 22px;
+  height: 22px;
+  transform-origin: center;
+}
+
+.clusterSparkle::before,
+.clusterSparkle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 244, 190, 0), rgba(255, 244, 190, 0.95), rgba(255, 244, 190, 0));
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 16px rgba(255, 231, 149, 0.3);
+}
+
+.clusterSparkle::after {
+  width: 100%;
+  height: 4px;
+}
+
+.clusterSparkleA {
+  left: 26%;
+  top: 18%;
+  transform: scale(1.45);
+  opacity: 0.52;
+}
+
+.clusterSparkleB {
+  left: 32%;
+  top: 24%;
+  transform: scale(0.86) rotate(18deg);
+  opacity: 0.44;
+}
+
+.clusterSparkleC {
+  left: 66%;
+  top: 26%;
+  transform: scale(1.05) rotate(-14deg);
+  opacity: 0.48;
+}
+
+.clusterGalaxyCore {
+  left: 50%;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 252, 236, 0.9) 0%,
+      rgba(255, 236, 177, 0.68) 22%,
+      rgba(255, 198, 122, 0.24) 48%,
+      rgba(255, 198, 122, 0) 76%
+    );
+  box-shadow:
+    0 0 120px rgba(255, 222, 150, 0.18),
+    0 0 220px rgba(255, 205, 126, 0.1);
+}
+
+.clusterNodeWrap {
+  position: absolute;
+  animation: clusterNodeIn 840ms cubic-bezier(0.16, 0.78, 0.24, 1) both;
+  animation-delay: var(--node-delay);
+}
+
+.clusterNodeTrace {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 1px;
+  transform-origin: 0 50%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 239, 186, 0.04),
+      rgba(var(--accent-cream-rgb), 0.1) 22%,
+      rgba(var(--accent-soft-rgb), 0.2) 55%,
+      rgba(var(--accent-rgb), 0) 100%
+    );
+  pointer-events: none;
+}
+
+.clusterNode {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--cluster-paper);
+  text-align: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  transition:
+    transform 200ms ease,
+    filter 200ms ease;
+}
+
+.clusterNode:hover {
+  transform: translate(-50%, -50%) scale(1.04);
+  filter: saturate(1.03) brightness(1.03);
+}
+
+.clusterNode:focus-visible {
+  outline: none;
+  transform: translate(-50%, -50%) scale(1.03);
+}
+
+.clusterNodePlanet {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: visible;
+  border-radius: 50%;
+  isolation: isolate;
+  filter:
+    drop-shadow(0 12px 26px rgba(7, 8, 24, 0.2))
+    drop-shadow(0 0 34px rgba(var(--accent-blush-rgb), 0.3))
+    drop-shadow(0 0 58px rgba(var(--accent-rgb), 0.24));
+}
+
+.clusterNodePlanet::before,
+.clusterNodePlanet::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.clusterNodePlanet::before {
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  height: 20%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0),
+      rgba(var(--accent-sky-rgb), 0.26) 18%,
+      rgba(var(--accent-cream-rgb), 0.42) 34%,
+      rgba(var(--accent-blush-rgb), 0.56) 50%,
+      rgba(var(--accent-cream-rgb), 0.42) 66%,
+      rgba(var(--accent-sky-rgb), 0.26) 82%,
+      rgba(255, 255, 255, 0)
+    );
+  border-radius: 999px;
+  transform: translate(-50%, -50%) rotate(calc(var(--ring-tilt) * 0.55));
+  filter: blur(9px);
+  opacity: 1;
+}
+
+.clusterNodePlanet::after {
+  left: 50%;
+  top: 50%;
+  width: 16%;
+  height: 124%;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0),
+      rgba(var(--accent-sky-rgb), 0.18) 18%,
+      rgba(var(--accent-cream-rgb), 0.28) 34%,
+      rgba(var(--accent-blush-rgb), 0.38) 50%,
+      rgba(var(--accent-cream-rgb), 0.28) 66%,
+      rgba(var(--accent-sky-rgb), 0.18) 82%,
+      rgba(255, 255, 255, 0)
+    );
+  border-radius: 999px;
+  transform: translate(-50%, -50%) rotate(calc(var(--ring-tilt) * 0.2));
+  filter: blur(11px);
+  opacity: 0.76;
+}
+
+.clusterNodeOrb,
+.clusterNodeOrbHighlight,
+.clusterNodeAura,
+.clusterNodeRing,
+.clusterNodeTexture,
+.clusterNodeStars,
+.clusterNodeStar,
+.clusterNodeCore,
+.clusterNodeShine,
+.clusterNodeSparkle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.clusterNodeOrb {
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 28% 24%,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(var(--accent-cream-rgb), 0.24) 20%,
+      rgba(var(--accent-sky-rgb), 0.28) 44%,
+      rgba(14, 12, 44, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(var(--accent-rgb), 0.24) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      rgba(var(--accent-blush-rgb), 0.16) 60%,
+      rgba(9, 11, 31, 0.14) 100%
+    );
+  border: 1px solid rgba(var(--accent-cream-rgb), 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -14px 28px rgba(8, 10, 30, 0.14),
+    inset -10px -18px 26px rgba(var(--accent-sky-rgb), 0.22),
+    0 0 0 1px rgba(var(--accent-rgb), 0.14),
+    0 0 34px rgba(var(--accent-rgb), 0.22);
+  backdrop-filter: blur(10px) saturate(170%) brightness(1.08);
+  -webkit-backdrop-filter: blur(10px) saturate(170%) brightness(1.08);
+}
+
+.clusterNodeOrb::before,
+.clusterNodeOrb::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.clusterNodeOrb::before {
+  inset: 8% 10% 40% 14%;
+  border-radius: 54% 46% 58% 42% / 44% 52% 48% 56%;
+  background:
+    radial-gradient(
+      ellipse at 30% 36%,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(var(--accent-cream-rgb), 0.28) 24%,
+      rgba(255, 255, 255, 0) 64%
+    );
+  filter: blur(9px);
+  opacity: 0.96;
+  transform: rotate(-18deg);
+}
+
+.clusterNodeOrb::after {
+  left: 12%;
+  right: 12%;
+  bottom: 8%;
+  height: 24%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(var(--accent-cream-rgb), 0.18) 0%,
+      rgba(var(--accent-sky-rgb), 0.18) 34%,
+      rgba(0, 0, 0, 0) 78%
+    );
+  filter: blur(8px);
+  opacity: 0.76;
+}
+
+.clusterNodeOrbHighlight {
+  inset: 4% 8% 46% 18%;
+  border-radius: 58% 42% 62% 38% / 48% 52% 48% 52%;
+  background:
+    radial-gradient(
+      ellipse at 24% 34%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(var(--accent-cream-rgb), 0.26) 30%,
+      rgba(255, 255, 255, 0) 72%
+    );
+  filter: blur(10px);
+  opacity: 1;
+  mix-blend-mode: screen;
+  transform: rotate(-16deg);
+}
+
+.clusterNodeAura {
+  inset: 14% 10%;
+  border-radius: 46% 54% 58% 42% / 44% 56% 40% 60%;
+  background:
+    radial-gradient(
+      ellipse at 28% 42%,
+      rgba(var(--accent-blush-rgb), 0.64) 0%,
+      rgba(var(--accent-blush-rgb), 0.36) 24%,
+      rgba(var(--accent-blush-rgb), 0) 58%
+    ),
+    radial-gradient(
+      ellipse at 72% 54%,
+      rgba(var(--accent-sky-rgb), 0.54) 0%,
+      rgba(var(--accent-sky-rgb), 0.26) 26%,
+      rgba(var(--accent-sky-rgb), 0) 58%
+    ),
+    radial-gradient(
+      ellipse at 50% 66%,
+      rgba(var(--accent-cream-rgb), 0.34) 0%,
+      rgba(var(--accent-cream-rgb), 0) 56%
+    );
+  filter: blur(13px);
+  opacity: 1;
+  transform: rotate(calc(var(--ring-tilt) * 0.35)) scale(1.02, 0.92);
+}
+
+.clusterNodeRing {
+  inset: 18% 14%;
+  border: 1px solid rgba(var(--accent-cream-rgb), 0.3);
+  border-radius: 50%;
+  opacity: 0.86;
+  transform: rotate(calc(var(--ring-tilt) * 0.44)) scale(1.02, 0.72);
+  box-shadow:
+    0 0 18px rgba(var(--accent-cream-rgb), 0.24),
+    0 0 30px rgba(var(--accent-rgb), 0.16),
+    inset 0 0 18px rgba(var(--accent-sky-rgb), 0.12);
+}
+
+.clusterNodeRing::after {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-blush-rgb), 0.24);
+  transform: rotate(14deg) scale(1.04, 0.9);
+  opacity: 0.84;
+}
+
+.clusterNodeTexture {
+  inset: 12% 16%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 36% 40%,
+      rgba(var(--accent-cream-rgb), 0.38) 0%,
+      rgba(var(--accent-cream-rgb), 0.18) 14%,
+      rgba(var(--accent-cream-rgb), 0) 36%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(var(--accent-sky-rgb), 0) 0%,
+      rgba(var(--accent-sky-rgb), 0.22) 28%,
+      rgba(var(--accent-blush-rgb), 0.28) 54%,
+      rgba(var(--accent-cream-rgb), 0.22) 68%,
+      rgba(var(--accent-sky-rgb), 0) 100%
+    );
+  filter: blur(7px);
+  opacity: 0.96;
+  transform: rotate(calc(var(--ring-tilt) * -0.42)) scale(1.02, 0.8);
+}
+
+.clusterNodeStars {
+  inset: 12% 12%;
+  overflow: hidden;
+  opacity: 0.98;
+  transform: rotate(calc(var(--ring-tilt) * -0.14));
+  filter:
+    drop-shadow(0 0 14px rgba(var(--accent-soft-rgb), 0.24))
+    drop-shadow(0 0 24px rgba(var(--accent-rgb), 0.18));
+}
+
+.clusterNodeStar {
+  position: absolute;
+  --star-transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 252, 247, 0.98) 0%,
+      rgba(255, 247, 237, 0.94) 40%,
+      rgba(var(--accent-cream-rgb), 0.42) 62%,
+      rgba(var(--accent-soft-rgb), 0.3) 76%,
+      rgba(var(--accent-pop-rgb), 0) 100%
+    );
+  box-shadow:
+    0 0 10px rgba(255, 245, 219, 0.36),
+    0 0 22px rgba(var(--accent-blush-rgb), 0.3);
+  transform: var(--star-transform);
+  animation: clusterNodeTwinkle 3.8s ease-in-out infinite;
+}
+
+.clusterNodeStarDiamond {
+  border-radius: 2px;
+  --star-transform: translate(-50%, -50%) rotate(calc(45deg + var(--star-twist)));
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 252, 247, 1),
+      rgba(255, 246, 234, 0.94) 45%,
+      rgba(var(--accent-blush-rgb), 0.36)
+    );
+  box-shadow:
+    0 0 8px rgba(255, 245, 219, 0.3),
+    0 0 20px rgba(var(--accent-blush-rgb), 0.3);
+}
+
+.clusterNodeStarGlint {
+  --star-transform: translate(-50%, -50%) rotate(var(--star-twist));
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 252, 244, 1) 0%,
+      rgba(255, 247, 235, 0.96) 34%,
+      rgba(var(--accent-cream-rgb), 0.28) 54%,
+      rgba(var(--accent-blush-rgb), 0.38) 76%,
+      rgba(var(--accent-pop-rgb), 0) 100%
+    );
+  box-shadow:
+    0 0 12px rgba(255, 245, 219, 0.4),
+    0 0 28px rgba(var(--accent-blush-rgb), 0.32);
+}
+
+.clusterNodeStarGlint::before,
+.clusterNodeStarGlint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 250, 234, 0),
+      rgba(var(--accent-sky-rgb), 0.14) 18%,
+      rgba(var(--accent-blush-rgb), 0.28) 32%,
+      rgba(255, 250, 234, 0.96),
+      rgba(var(--accent-blush-rgb), 0.28) 68%,
+      rgba(var(--accent-sky-rgb), 0.14) 82%,
+      rgba(255, 250, 234, 0)
+    );
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 12px rgba(255, 246, 204, 0.22),
+    0 0 20px rgba(var(--accent-blush-rgb), 0.18);
+}
+
+.clusterNodeStarGlint::before {
+  width: 18%;
+  height: 330%;
+}
+
+.clusterNodeStarGlint::after {
+  width: 330%;
+  height: 18%;
+}
+
+.clusterNodeCore {
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 251, 242, 1) 0%,
+      rgba(255, 245, 232, 0.98) 42%,
+      rgba(var(--accent-cream-rgb), 0.36) 62%,
+      rgba(var(--accent-blush-rgb), 0.54) 100%
+    );
+  box-shadow:
+    0 0 18px rgba(255, 245, 219, 0.56),
+    0 0 36px rgba(var(--accent-blush-rgb), 0.46);
+  animation: clusterNodePulse 4.6s ease-in-out infinite;
+}
+
+.clusterNodeCore::before,
+.clusterNodeCore::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 250, 234, 0),
+      rgba(var(--accent-sky-rgb), 0.22) 18%,
+      rgba(var(--accent-blush-rgb), 0.34) 30%,
+      rgba(255, 250, 234, 0.95),
+      rgba(var(--accent-blush-rgb), 0.34) 70%,
+      rgba(var(--accent-sky-rgb), 0.22) 82%,
+      rgba(255, 250, 234, 0)
+    );
+  transform: translate(-50%, -50%);
+}
+
+.clusterNodeCore::before {
+  width: 16%;
+  height: 410%;
+}
+
+.clusterNodeCore::after {
+  width: 410%;
+  height: 16%;
+}
+
+.clusterNodeShine {
+  left: 28%;
+  top: 62%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 248, 232, 0.98) 0%,
+      rgba(var(--accent-sky-rgb), 0.26) 54%,
+      rgba(var(--accent-blush-rgb), 0.34) 100%
+    );
+  box-shadow:
+    0 0 8px rgba(255, 246, 204, 0.18),
+    0 0 14px rgba(var(--accent-blush-rgb), 0.16);
+  animation: clusterNodePulse 5.3s ease-in-out infinite;
+}
+
+.clusterNodeShine::before,
+.clusterNodeShine::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 250, 234, 0),
+      rgba(var(--accent-sky-rgb), 0.14) 20%,
+      rgba(var(--accent-blush-rgb), 0.22) 34%,
+      rgba(255, 250, 234, 0.72),
+      rgba(var(--accent-blush-rgb), 0.22) 66%,
+      rgba(var(--accent-sky-rgb), 0.14) 80%,
+      rgba(255, 250, 234, 0)
+    );
+  transform: translate(-50%, -50%);
+}
+
+.clusterNodeShine::before {
+  width: 18%;
+  height: 280%;
+}
+
+.clusterNodeShine::after {
+  width: 280%;
+  height: 18%;
+}
+
+.clusterNodeSparkle {
+  left: 72%;
+  top: 24%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 250, 242, 1) 0%,
+      rgba(var(--accent-cream-rgb), 0.22) 56%,
+      rgba(var(--accent-blush-rgb), 0.34) 100%
+    );
+  opacity: 0.9;
+  animation: clusterNodePulse 6.1s ease-in-out infinite;
+}
+
+.clusterNodeSparkle::before,
+.clusterNodeSparkle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 246, 204, 0),
+      rgba(var(--accent-sky-rgb), 0.14) 20%,
+      rgba(var(--accent-blush-rgb), 0.22) 34%,
+      rgba(255, 246, 204, 0.92),
+      rgba(var(--accent-blush-rgb), 0.22) 66%,
+      rgba(var(--accent-sky-rgb), 0.14) 80%,
+      rgba(255, 246, 204, 0)
+    );
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 8px rgba(255, 246, 204, 0.18),
+    0 0 12px rgba(var(--accent-blush-rgb), 0.14);
+}
+
+.clusterNodeSparkle::before {
+  width: 18%;
+  height: 250%;
+}
+
+.clusterNodeSparkle::after {
+  width: 250%;
+  height: 18%;
+}
+
+.clusterNodeLabel {
+  min-width: var(--label-width);
+  max-width: 196px;
+  padding: 9px 12px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 241, 198, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 238, 0.08), rgba(255, 255, 255, 0.02)),
+    rgba(17, 19, 52, 0.7);
+  box-shadow:
+    0 10px 24px rgba(5, 4, 18, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.clusterNodeName,
+.clusterNodeMeta {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.clusterNodeName {
+  max-width: none;
+  color: #fff8e5;
+  font-family: var(--cluster-font-display);
+  font-size: clamp(0.96rem, 1.3vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 1px 10px rgba(34, 28, 96, 0.14);
+}
+
+.clusterNodeMeta {
+  margin-top: 4px;
+  color: rgba(255, 241, 202, 0.72);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.clusterEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.clusterEmptyCard {
+  width: min(420px, calc(100vw - 40px));
+  padding: 24px 26px;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.clusterEmptyTitle {
+  display: block;
+  margin-top: 12px;
+  color: var(--cluster-paper);
+  font-family: var(--cluster-font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.clusterEmptyText {
+  margin: 12px 0 0;
+  color: var(--cluster-muted);
+  line-height: 1.55;
+}
+
+@keyframes clusterNodeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes clusterNodePulse {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes clusterNodeTwinkle {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: var(--star-transform) scale(0.78);
+  }
+
+  45% {
+    opacity: 0.96;
+    transform: var(--star-transform) scale(1.06);
+  }
+}
+
+@keyframes clusterMeteorFly {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(var(--meteor-start-x), var(--meteor-start-y), 0)
+      rotate(var(--meteor-angle))
+      scaleX(0.86);
+  }
+
+  8% {
+    opacity: 0.88;
+  }
+
+  22% {
+    opacity: 0;
+    transform:
+      translate3d(
+        calc(var(--meteor-start-x) + var(--meteor-travel-x)),
+        calc(var(--meteor-start-y) + var(--meteor-travel-y)),
+        0
+      )
+      rotate(var(--meteor-angle))
+      scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(
+        calc(var(--meteor-start-x) + var(--meteor-travel-x)),
+        calc(var(--meteor-start-y) + var(--meteor-travel-y)),
+        0
+      )
+      rotate(var(--meteor-angle))
+      scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clusterMeteor {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1080px) {
+  .clusterHud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .clusterBrand {
+    max-width: none;
+  }
+
+  .clusterControls {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .clusterStatsStrip {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .clusterHud {
+    top: 14px;
+    width: calc(100vw - 20px);
+    gap: 14px;
+  }
+
+  .clusterBrand {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .clusterTitle {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .clusterSearchShell {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .clusterSearchRow {
+    flex-wrap: wrap;
+  }
+
+  .clusterSearchInput {
+    width: 100%;
+    order: 1;
+  }
+
+  .clusterSearchIcon,
+  .clusterSearchClear,
+  .clusterSearchHint {
+    order: 2;
+  }
+
+  .clusterLegend {
+    right: 10px;
+  }
+
+  .clusterLegendPill {
+    width: 100%;
+    text-align: center;
+  }
+
+  .clusterGalaxyDisc {
+    width: 980px;
+    height: 680px;
+  }
 }
 
 .screen {

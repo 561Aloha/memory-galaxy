@@ -2,8 +2,19 @@ import React, { useState } from "react";
 
 export default function SidePanel({ mode, selectedStar, onClose }) {
   const show = !!selectedStar;
-
-  const [listItems] = useState([1, 2, 3]);
+  const [listItems] = useState([1]);
+  const summaryText =
+    selectedStar?.summary ||
+    selectedStar?.content ||
+    "No memory summary is available for this item yet.";
+  const detailItems = [
+    selectedStar?.source ? `Source: ${selectedStar.source}` : null,
+    selectedStar?.role ? `Role: ${selectedStar.role}` : null,
+    selectedStar?.timestamp
+      ? `Saved: ${new Date(selectedStar.timestamp).toLocaleString()}`
+      : null,
+    selectedStar?.url ? `Link: ${selectedStar.url}` : null,
+  ].filter(Boolean);
 
   return (
     <>
@@ -43,25 +54,26 @@ export default function SidePanel({ mode, selectedStar, onClose }) {
           )}
 
           <h3>Summary</h3>
-          <p>
-            You tend to prefer focused, asynchronous ways of working. You value
-            clarity, autonomy, and thoughtful communication over constant meetings
-            or real-time interruptions. Your preferences suggest you work best
-            when you can control your time and context.
-          </p>
+          <p>{summaryText}</p>
 
           <h3>Timeline ({listItems.length})</h3>
           <ul className="infoList">
             {listItems.map((item) => (
-              <li key={item}>List Item {item}</li>
+              <li key={item}>
+                {selectedStar?.timestamp
+                  ? new Date(selectedStar.timestamp).toLocaleString()
+                  : "Timestamp unavailable"}
+              </li>
             ))}
           </ul>
 
-          <h3>Source Breakdown</h3>
+          <h3>Details</h3>
           <ul className="infoList">
-            {listItems.map((item) => (
-              <li key={item}>List Item {item}</li>
-            ))}
+            {detailItems.length > 0 ? (
+              detailItems.map((item) => <li key={item}>{item}</li>)
+            ) : (
+              <li>No additional metadata available.</li>
+            )}
           </ul>
         </div>
       </div>
